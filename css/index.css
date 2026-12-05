@@ -1,0 +1,14 @@
+body {
+    background-color: rgb(13, 0, 15);
+    background-image: radial-gradient(circle 300px at var(--x, 50%) var(--y, 50%), rgba(223, 19, 241, 0.178), transparent);
+	background-attachment: fixed;
+	min-height: 100vh;
+    margin: 0;
+    color: rgb(105, 0, 82);
+    padding: 10px;
+}
+
+.navbar {
+    border: 1px solid purple;
+    border-radius: 10px;
+}
