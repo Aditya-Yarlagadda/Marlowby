@@ -1,0 +1,33 @@
+body {
+    background-color: rgb(13, 0, 15);
+    background-image: radial-gradient(circle 250px at var(--x, 50%) var(--y, 50%), rgba(152, 19, 241, 0.178), transparent);
+	background-attachment: fixed;
+	min-height: 100vh;
+    margin: 0;
+    color: rgb(155, 46, 206);
+    padding: 10px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid purple;
+    border-radius: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    padding-right: 1rem;
+}
+
+.nav-links a{
+    text-decoration: none;
+    color: rgb(136, 3, 197);
+}
+
+.nav-links a:hover {
+    color: rgb(164, 51, 216);
+}
