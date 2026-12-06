@@ -1,6 +1,8 @@
 /** @type {(s: string) => HTMLElement} */
 const $ = (s) => document.querySelector(s);
 const page = document.documentElement;
+const toggle = $(".menu-toggle")
+const links = $(".nav-links")
 let cursorX = 0,
 	cursorY = 0;
 let glowX = 0,
@@ -20,3 +22,8 @@ function follow() {
 }
 
 follow();
+
+toggle.addEventListener("click", () => {
+	const isOpen = links.classList.toggle("open")
+	toggle.setAttribute("aria-expanded", isOpen)
+})

@@ -1,33 +1,93 @@
 body {
-    background-color: rgb(13, 0, 15);
-    background-image: radial-gradient(circle 250px at var(--x, 50%) var(--y, 50%), rgba(152, 19, 241, 0.178), transparent);
+	background-color: rgb(13, 0, 15);
+	background-image: radial-gradient(circle 250px at var(--x, 50%) var(--y, 50%), rgba(152, 19, 241, 0.178), transparent);
 	background-attachment: fixed;
 	min-height: 100vh;
-    margin: 0;
-    color: rgb(155, 46, 206);
-    padding: 10px;
+	margin: 0;
+	color: rgb(155, 46, 206);
+	padding: 10px;
 }
 
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid purple;
-    border-radius: 10px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border: 1px solid purple;
+	border-radius: 10px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.menu-toggle svg {
+    display: block;
+}
+
+.bar {
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+    transform-box: fill-box;
+	transform-origin: center;
+	transition:
+		transform 0.3s ease,
+		opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .top {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .middle {
+    opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .bottom {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-    padding-right: 1rem;
+	display: flex;
+	gap: 2rem;
+	list-style: none;
+	padding-right: 1rem;
 }
 
-.nav-links a{
-    text-decoration: none;
-    color: rgb(136, 3, 197);
+.nav-links a {
+	text-decoration: none;
+	color: rgb(136, 3, 197);
 }
 
 .nav-links a:hover {
-    color: rgb(164, 51, 216);
+	color: rgb(164, 51, 216);
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+	.nav-links {
+		display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+        padding: 1rem 0.15rem;
+
+	}
+
+    .menu-toggle {
+        display: block;
+        padding: 0.25rem;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
 }
