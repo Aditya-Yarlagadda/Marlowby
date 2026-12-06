@@ -5,35 +5,50 @@ body {
 	min-height: 100vh;
 	margin: 0;
 	color: rgb(155, 46, 206);
-	padding: 10px;
+}
+
+.logo {
+    height: 5vh;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    height: 7vh;
+    background-color:rgb(58, 3, 63);
 }
 
 .navbar {
 	display: flex;
+    width: 80%;
 	justify-content: space-between;
 	align-items: center;
 	border: 1px solid purple;
 	border-radius: 10px;
+    margin: 10px;
 }
 
 .menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: inherit;
-    font-size: 2rem;
-    cursor: pointer;
+	display: none;
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 2rem;
+	cursor: pointer;
 }
 
 .menu-toggle svg {
-    display: block;
+	display: block;
 }
 
 .bar {
 	stroke: currentColor;
 	stroke-width: 2;
 	stroke-linecap: round;
-    transform-box: fill-box;
+	transform-box: fill-box;
 	transform-origin: center;
 	transition:
 		transform 0.3s ease,
@@ -41,15 +56,15 @@ body {
 }
 
 .menu-toggle[aria-expanded="true"] .top {
-    transform: translateY(6px) rotate(45deg);
+	transform: translateY(6px) rotate(45deg);
 }
 
 .menu-toggle[aria-expanded="true"] .middle {
-    opacity: 0;
+	opacity: 0;
 }
 
 .menu-toggle[aria-expanded="true"] .bottom {
-    transform: translateY(-6px) rotate(-45deg);
+	transform: translateY(-6px) rotate(-45deg);
 }
 
 .nav-links {
@@ -69,25 +84,25 @@ body {
 }
 
 @media (max-width: 650px) {
-    .navbar {
-        flex-wrap: wrap;
-        align-items: center;
-    }
+	.navbar {
+		flex-wrap: wrap;
+		align-items: center;
+	}
 	.nav-links {
 		display: none;
-        flex-direction: column;
-        width: 100%;
-        gap: 1rem;
-        padding: 1rem 0.15rem;
-
+		flex-direction: column;
+		width: 100%;
+		gap: 1rem;
+		padding: 1rem 0.15rem;
 	}
 
-    .menu-toggle {
-        display: block;
-        padding: 0.25rem;
-    }
+	.menu-toggle {
+		display: block;
+		padding: 0.25rem;
+	}
 
-    .nav-links.open {
-        display: flex;
-    }
+	.nav-links.open {
+		display: flex;
+		margin: 0;
+	}
 }
