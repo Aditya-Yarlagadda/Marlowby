@@ -101,15 +101,26 @@ body {
 	padding: 3vw;
 	padding-top: 0.05vh;
 	display: grid;
-	grid-template-columns: 1fr 1.5fr;
+	grid-template-columns: 4.5fr 4fr;
 	gap: 1.5rem;
+
 }
 
 .about img {
 	max-width: 100%;
 	border-radius: 10px;
-	box-shadow: 0 0 100px rgb(14, 0, 39);
 	overflow: hidden;
+    filter: brightness(0.7);
+}
+
+.about h1 {
+    font-size: clamp(1rem, 5vw, 6rem);
+    color: rgb(177, 208, 255);
+}
+
+.about p {
+    color: white;
+    font-size: clamp(0.5rem, 5vw, 1.5rem)
 }
 
 .ease-in {
