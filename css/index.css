@@ -16,15 +16,6 @@
 	}
 }
 
-* {
-	box-sizing: border-box;
-}
-
-html,
-body {
-	margin: 0;
-	padding: 0;
-}
 
 html {
 	scroll-behavior: smooth;
@@ -34,7 +25,15 @@ body {
 	background-color: rgb(2, 0, 10);
 }
 
+.first-screen {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
 .header {
+	flex: 1;
+	min-height: 0;
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -42,6 +41,7 @@ body {
 	position: relative;
 	min-height: 100vh;
 	isolation: isolate;
+	overflow: hidden;
 }
 
 .header::after {
@@ -62,7 +62,7 @@ body {
 	object-fit: cover;
 	object-position: center 70%;
 	display: block;
-	filter: brightness(0.17);
+	filter: blur(5px) brightness(0.55);
 	z-index: -1;
 	animation: fade-in 1.1s ease 0.3s backwards;
 }

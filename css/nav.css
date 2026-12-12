@@ -112,12 +112,36 @@ body {
 }
 
 .nav-links a:hover {
-	color: rgb(176, 201, 255);
+	color: rgb(7, 11, 34);
 }
 
 .nav-links a:hover::after,
 .navlinks a:focus-visible::after {
 	transform: scaleX(1)
+}
+
+.footer-break {
+	width: 85vw;
+	background-color: blue;
+}
+
+.footer {
+	padding: 1rem;
+	background-color: rgb(0, 8, 32);
+
+}
+
+.footer-top {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.footer-links {
+	margin-top: 1rem;
+	display: flex;
+	gap: 1rem;
 }
 
 @media (max-width: 850px) {
