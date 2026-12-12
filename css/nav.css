@@ -32,8 +32,7 @@ body {
 	position: absolute;
 	width: 100%;
 	background-color: #040a18da;
-	z-index:1;
-	
+	z-index: 1;
 }
 
 .navbar {
@@ -112,23 +111,26 @@ body {
 }
 
 .nav-links a:hover {
-	color: rgb(7, 11, 34);
+	color: rgb(176, 201, 255);
 }
 
 .nav-links a:hover::after,
 .navlinks a:focus-visible::after {
-	transform: scaleX(1)
+	transform: scaleX(1);
 }
 
-.footer-break {
-	width: 85vw;
+hr.footer-break {
+	width: 100vw;
 	background-color: blue;
+	border: none;
+	height: 1px;
+	background: linear-gradient(to right, transparent, rgba(77, 124, 255, 0.616), transparent);
 }
 
 .footer {
 	padding: 1rem;
 	background-color: rgb(0, 8, 32);
-
+	color: rgb(177, 208, 255);
 }
 
 .footer-top {
@@ -178,7 +180,7 @@ body {
 			transform 0.3s ease,
 			opacity 0.3s ease,
 			visibility 0.3s;
-		
+
 		font-size: 1.5rem;
 	}
 
