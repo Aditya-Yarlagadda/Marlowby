@@ -16,4 +16,14 @@ window.addEventListener("resize", () => {
 		toggle.setAttribute("aria-expanded", "false");
 		$(".cover").classList.add("invisible");
 	}
-});  // Makes sure to close the Navigation Window when resized past max
+}); // Makes sure to close the Navigation Window when resized past max
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+	link.addEventListener("click", (event) => {
+		const target = $(link.getAttribute("href"));
+		if (!target) return;
+
+		event.preventDefault();
+		target.scrollIntoView({ behavior: "smooth" });
+	});
+});
