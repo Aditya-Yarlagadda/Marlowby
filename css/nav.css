@@ -8,8 +8,16 @@ body {
 	background-color: #000000da;
 }
 
+body a {
+	text-decoration: none;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
 .invisible {
-	display: none;
+	transform: translateY(-100%);
 }
 
 .cover {
@@ -17,7 +25,11 @@ body {
 	width: 100vw;
 	height: 100vh;
 	inset: 0;
-	background-color: rgba(0, 0, 0, 0.685);
+	background-color: rgba(0, 0, 0, 0.385);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(2px);
+	filter: blur(10px);
+	transition: transform 0.4s ease;
 }
 
 .logo {
@@ -119,23 +131,10 @@ body {
 	transform: scaleX(1);
 }
 
-.footer-break-container {
-	background-color: rgb(0, 6, 24);
-	padding: 2rem 0;
-}
-
-hr.footer-break {
-	margin: 0;
-	width: 100%;
-	border: none;
-	height: 1px;
-	background: linear-gradient(to right, transparent, rgba(77, 124, 255, 0.616), transparent);
-}
-
 .footer {
 	padding: 1rem;
 	background-color: rgb(0, 11, 41);
-	background: linear-gradient(to bottom, rgb(0, 6, 24), rgb(0, 11, 41)  30%);
+	background: rgb(0, 11, 41);
 	color: rgb(177, 208, 255);
 }
 
@@ -143,11 +142,11 @@ hr.footer-break {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 0.5rem;
+	gap: 1rem;
 }
 
 .footer-links {
-	margin-top: 1rem;
+	margin: 2rem 0;
 	display: flex;
 	gap: 1rem;
 }

@@ -14,10 +14,10 @@
 		/>
 	</head>
 	<body>
-		<div class="first-screen">
+		<div class="first-screen" id="pricing">
 			<div class="navbar-container">
 				<nav class="navbar">
-					<img src="../assets/images/logo.svg" alt="Marlowby Logo" class="logo" />
+					<a href="../"><img src="../assets/images/logo.svg" alt="Marlowby Logo" class="logo" /></a>
 					<button class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
 						<svg viewBox="0 0 24 24" width="28" height="28">
 							<line class="bar top" x1="3" y1="6" x2="21" y2="6" />
@@ -33,20 +33,26 @@
 					</ul>
 				</nav>
 			</div>
-			<div class="pricing-container border">
+			<div class="pricing-title">
+				<h2>A Plan for Every Explorer</h2>
+				<p>Pick a plan and start exploring cities around the US every month.</p>
+			</div>
+			<div class="pricing-container">
 				<div class="pricing-plan" id="one">
-					<div class="plan-title">Basic</div>
-					<div class="plan-price">$9.99/month</div>
+					<div class="plan-title">Sampler</div>
+					<div class="plan-price">$29/month</div>
 					<ul class="plan-features">
-						<li>✅ 10GB Storage</li>
-						<li>✅ 1 User</li>
-						<li>🚫 Support</li>
+						<li>
+							A first taste of the city. Includes 3 to 4 local favorites, such as a snack, a small-batch treat, and
+							a handmade item
+						</li>
+						<li>Plus a card about the neighborhood the products came from.</li>
 					</ul>
 					<button class="plan-button">Sign Up</button>
 				</div>
 				<div class="pricing-plan" id="two">
-					<div class="plan-title">Standard</div>
-					<div class="plan-price">$19.99/month</div>
+					<div class="plan-title">Explorer (Most Popular)</div>
+					<div class="plan-price">$49/month</div>
 					<ul class="plan-features">
 						<li>✅ 50GB Storage</li>
 						<li>✅ 5 Users</li>
@@ -58,8 +64,8 @@
 					<button class="plan-button">Sign Up</button>
 				</div>
 				<div class="pricing-plan" id="three">
-					<div class="plan-title">Premium</div>
-					<div class="plan-price">$49.99/month</div>
+					<div class="plan-title">Adventurer</div>
+					<div class="plan-price">$69/month</div>
 					<ul class="plan-features">
 						<li>✅ 100GB Storage</li>
 						<li>✅ 10 Users</li>
@@ -69,6 +75,22 @@
 				</div>
 			</div>
 		</div>
+		<footer class="footer">
+			<div class="footer-top">
+				<img src="../assets/images/logo.svg" alt="Marlowby Logo" class="logo" />
+				Explore Magnificent Cities, One Box at a Time
+			</div>
+			<nav class="footer-links" aria-label="footer">
+				<a href="../">Home</a>
+				<a href="./our-mission/">Our Mission</a>
+				<a href="./featured-cities/">Featured Cities</a>
+				<a href="#pricing">Pricing</a>
+			</nav>
+			<div class="footer-bottom">
+				<p>&copy; 2026 Aditya Yarlagadda & Shaan Desai</p>
+				<p>Marlowby is a fictional company created for BPA Website Design Team. All testimonials are illustrative.</p>
+			</div>
+		</footer>
 		<div class="cover invisible"></div>
 		<script src="../js/background.js"></script>
 	</body>
