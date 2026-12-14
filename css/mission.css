@@ -1,0 +1,7 @@
+body {
+    background-color: var(--main-bg)
+}
+
+.navbar-container {
+    position: relative;
+}

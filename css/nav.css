@@ -18,6 +18,7 @@
 
 :root {
 	--main-color: rgb(177, 208, 255);
+	--main-bg: rgb(0, 6, 24);
 }
 
 body {
