@@ -156,7 +156,7 @@ body {
 }
 
 .pricing-plan h2 {
-	font-size: clamp(1rem, 8vw, 4rem);
+	font-size: clamp(1rem, 5vw, 4rem);
 }
 
 .pricing-plan ul {
@@ -168,4 +168,14 @@ body {
 	left: 50%;
 	bottom: 3vh;
 	transform: translateX(-50%);
+}
+
+@media (max-width: 1050px) {
+	.plans {
+		grid-template-columns: 1fr;
+	}
+	.pricing-plan {
+		height: 30vh;
+
+	}
 }
