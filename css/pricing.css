@@ -1,6 +1,6 @@
 body {
-    font-family: "Josefin Sans", sans-serif;
-    background-color: rgb(0, 6, 39);
+	font-family: "Josefin Sans", sans-serif;
+	background-color: rgb(0, 6, 24);
 }
 
 .first-screen {
@@ -10,102 +10,162 @@ body {
 }
 
 .navbar-container {
-    position: relative;
+	position: relative;
 }
 
-.pricing-container {
-    flex: 1;
-    padding: 3vw;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    height: 100vh;
-    gap: 5rem;
-    margin: 10px;
+.pricing-title {
+	color: rgb(177, 208, 255);
+	text-align: center;
+	font-size: clamp(0.5rem, 2vw, 1.5rem); /* For the Paragraph Text*/
+	animation:
+		fade-in 0.9s ease 0.3s backwards,
+		slide-in 1.1s ease 0.3s backwards;
+}
+
+.pricing-title h2 {
+	font-size: clamp(1.75rem, 5vw, 4rem);
+	margin-bottom: 1rem;
+}
+
+.accent {
+	color: rgb(156, 199, 255);
+	text-shadow: 0 0 20px rgba(105, 133, 255, 0.699);
+}
+
+.billing-switch {
+	display: inline-block;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+	touch-action: manipulation;
+}
+
+.billing-switch input {
+	position: absolute;
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.track {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	width: 220px;
+	padding: 4px;
+	border-radius: 999px;
+	background: rgba(0, 2, 129, 0.1);
+	border: 1px solid rgba(161, 189, 255, 0.3);
+}
+
+.track::before {
+	content: "";
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 4px;
+	width: calc(50% - 4px);
+	border-radius: 999px;
+	background: rgb(88, 155, 255);
+	transition: transform 0.3s ease;
+	z-index: -1;
+}
+
+.option {
+	position: relative;
+	padding: 0.5rem 0;
+	text-align: center;
+	font-weight: 600;
+	color: rgb(68, 96, 131);
+	transition: color 0.3s ease;
+}
+
+.option.monthly {
+	color: white;
+}
+
+.billing-switch input:checked + .track::before {
+	transform: translateX(100%);
+}
+
+.billing-switch input:checked + .track .monthly {
+	color: rgba(68, 96, 131, 0.596);
+}
+
+.billing-switch input:checked + .track .yearly {
+	color: white;
+}
+
+.billing-switch input:focus-visible + .track {
+	outline: 2px solid white;
+	outline-offset: 3px;
+}
+
+.plan-container {
+	display: grid;
+	width: 95%;
+	margin-left: 2.5%;
+	margin-right: 2.5%;
+}
+
+.plans {
+	padding: 10px;
+	grid-area: 1/1;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 2.5rem;
+	max-width: 1800px;
+	justify-self: center;
+
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(20px);
+	transition:
+		opacity 0.4s ease,
+		transform 0.4s ease,
+		visibility 0.4s;
+	
+}
+
+.plans.active {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
 }
 
 .pricing-plan {
-    display: flex;
-    flex-direction: column;
-    height: 33vw;
-    flex: 1;
-    max-width: 33vw;
-    border: 3px solid transparent;
-    border-radius: 15px;
-    color: rgb(209, 227, 255);
-    background: 
-    linear-gradient(rgb(0, 3, 57), rgb(0, 3, 57)) content-box,
-    linear-gradient(rgb(72, 194, 255), rgb(27, 77, 255)) border-box;
-    box-shadow: 1px 10px 11px rgba(79, 172, 254, 0.801);
+	position: relative;
+	text-align: center;
+	background: rgba(135, 187, 255, 0.192);
+	border-radius: 10px;
+	height: 50vh;
+	animation: fade-in 1.1s ease, slide-in 1.1s ease;
+	color: var(--main-color);
+	justify-items: center;
+	width: auto;
+	max-width: none;
 }
 
-.plan-title {
-    font-size: 1.2rem;
-    font-weight: 650;
-    text-align: center;
-    margin: 10px 10px;
-    background: linear-gradient(to right, rgb(56, 162, 238), rgb(32, 101, 230));
-    border-radius: 5px;
-    color: white;
+.pricing-plan.two {
+	box-shadow: 0 0 30px rgb(103, 164, 255);
 }
 
-.plan-price {
-    font-size: 48px;
-    font-weight: 700;
-    text-align: center;
-    color:rgb(156, 207, 255);
+.pricing-plan h4 {
+	font-size: clamp(0.5rem, 4vw, 2rem);
 }
 
-.plan-features {
-    flex: 1; 
-    display: flex;
-    flex-direction: column;
-    justify-content: center; 
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    text-align: center;
-    font-size: 1.6rem;
+.pricing-plan h2 {
+	font-size: clamp(1rem, 8vw, 4rem);
 }
 
-.plan-button {
-    padding: 10px;
-    color: rgb(92, 151, 247);
-    font-weight: 600;
-    margin-top: auto;
-    align-self: center;
-    margin-bottom: 12%;
-    border: 3px solid rgb(92, 151, 247);
-    border-radius: 8px;
-    background: rgb(0, 3, 57);
-    font-size: 20px;
+.pricing-plan ul {
+	font-size: clamp(0.5rem, 2vw, 2rem)
 }
 
-.plan-button:hover {
-    box-shadow: 0px 1px 10px rgb(82, 192, 255);
-    color: rgb(153, 201, 255);
-    border: 3px solid rgb(153, 201, 255);
-}
-
-.plan-button:active {
-  transform: translateY(2px) scale(0.98);
-}
-
-@media (max-width:1172px) {
-    .pricing-container {
-        flex-direction: column;
-        height: 100%;
-    }
-    .pricing-plan {
-        margin: 10px;
-        width: 400px;
-        margin: 10px;
-    }
-
-    .plan-button {
-        position: relative;
-        top: 15px;
-    }
-
-
+#pricing-btn {
+	position: absolute;
+	left: 50%;
+	bottom: 3vh;
+	transform: translateX(-50%);
 }

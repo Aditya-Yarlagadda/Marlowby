@@ -1,11 +1,33 @@
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes slide-in {
+	from {
+		transform: translateY(-3vh);
+	}
+	to {
+		transform: translateY(0);
+	}
+}
+
+:root {
+	--main-color: rgb(177, 208, 255);
+}
+
 body {
 	background-color: rgb(255, 255, 255);
 	min-height: 100vh;
 	margin: 0;
-	color: rgb(49, 92, 231);
 	font-family: "Josefin Sans", sans-serif;
 	font-weight: bolder;
 	background-color: #000000da;
+	color: rgb(49, 92, 231);
 }
 
 body a {
@@ -175,6 +197,32 @@ html {
 
 .footer-links a:hover::after, .footer-links a:focus-visible::after {
 	transform: scaleX(1);
+}
+
+.sign-up {
+	background: rgba(15, 42, 116, 0.699);
+	border: 1px solid rgb(72, 130, 179);
+	margin-top: 2vh;
+	border-radius: 10px;
+	font-family: "Josefin Sans", sans-serif;
+	font-size: clamp(0.25rem, 4vw, 1.5rem);
+	color: rgb(213, 245, 255);
+	padding: 1vw;
+	animation: fade-in 1.5s ease 0.3s backwards;
+	box-shadow: 0 0 1vw rgb(29, 126, 253, 0);
+	transition:
+		box-shadow 0.4s ease,
+		scale 0.4s ease;
+}
+
+.sign-up:hover {
+	scale: 1.08;
+	box-shadow: 0 0 1vw rgb(29, 126, 253, 0.7);
+}
+
+.sign-up:active {
+	scale: 0.95;
+	box-shadow: 0 0 0.5vw rgb(29, 126, 253, 0.9);
 }
 
 @media (max-width: 850px) {

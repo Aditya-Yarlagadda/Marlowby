@@ -1,12 +1,12 @@
 /** @type {(s: string) => HTMLElement} */
-const $ = (s) => document.querySelector(s);
+const $ = (s) => /** @type {HTMLElement} */ (document.querySelector(s));
 const page = document.documentElement;
 const toggle = $(".menu-toggle");
 const links = $(".nav-links");
 
 toggle.addEventListener("click", () => {
 	const isOpen = links.classList.toggle("open");
-	toggle.setAttribute("aria-expanded", isOpen);
+	toggle.setAttribute("aria-expanded", String(isOpen));
 	$(".cover").classList.toggle("invisible");
 });
 
@@ -20,7 +20,9 @@ window.addEventListener("resize", () => {
 
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
 	link.addEventListener("click", (event) => {
-		const target = $(link.getAttribute("href"));
+		const href = link.getAttribute("href");
+		if (!href || href === "#") return;
+		const target = $(href);
 		if (!target) return;
 
 		event.preventDefault();

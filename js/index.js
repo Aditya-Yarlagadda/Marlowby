@@ -1,2 +1,0 @@
-/** @type {(s: string) => HTMLElement} */
-

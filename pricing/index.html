@@ -12,6 +12,8 @@
 			href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
 			rel="stylesheet"
 		/>
+		<link rel="icon" type="image/png" href="../assets/images/favicon.svg" />
+		<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
 	</head>
 	<body>
 		<div class="first-screen" id="pricing">
@@ -34,44 +36,84 @@
 				</nav>
 			</div>
 			<div class="pricing-title">
-				<h2>A Plan for Every Explorer</h2>
+				<h2>A Plan for Every <span class="accent">Explorer</span></h2>
 				<p>Pick a plan and start exploring cities around the US every month.</p>
+				<label class="billing-switch">
+					<input type="checkbox" id="billing" aria-label="Bill yearly instead of monthly" />
+					<span class="track">
+						<span class="option monthly">Monthly</span>
+						<span class="option yearly">Yearly</span>
+					</span>
+				</label>
+				<p><small>10% Discount on Yearly</small></p>
 			</div>
-			<div class="pricing-container">
-				<div class="pricing-plan" id="one">
-					<div class="plan-title">Sampler</div>
-					<div class="plan-price">$29/month</div>
-					<ul class="plan-features">
-						<li>
-							A first taste of the city. Includes 3 to 4 local favorites, such as a snack, a small-batch treat, and
-							a handmade item
-						</li>
-						<li>Plus a card about the neighborhood the products came from.</li>
-					</ul>
-					<button class="plan-button">Sign Up</button>
+			<div class="plan-container">
+				<div class="plans monthly active">
+					<div class="pricing-plan one">
+						<h4>Sampler</h4>
+						<h2>$29/month</h2>
+						<ul class="plan-features">
+							<li>A first taste of the city.</li>
+							<li>3 to 4 local favorites, such as a snack, a small-batch treat, and a handmade item.</li>
+							<li>Plus a card about the neighborhood the products came from.</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
+					<div class="pricing-plan two">
+						<h4>Explorer</h4>
+						<h2>$49/month</h2>
+						<ul class="plan-features">
+							<li>The Full Experience</li>
+							<li>5 to 7 hand-picked items from local food makers, shops, and artists.</li>
+							<li>Plus a city guide with stories from the makers and tips for visiting.</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
+					<div class="pricing-plan three">
+						<h4>Adventurer</h4>
+						<h2>$69/month</h2>
+						<ul class="plan-features">
+							<li>The Ultimate City Experience</li>
+							<li>8-10 Items, Including Full-Sized Premium Products</li>
+							<li>Plus the City Guide and Early Access to New Cities</li>
+							<li>Get to Vote on the Next City</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
 				</div>
-				<div class="pricing-plan" id="two">
-					<div class="plan-title">Explorer (Most Popular)</div>
-					<div class="plan-price">$49/month</div>
-					<ul class="plan-features">
-						<li>✅ 50GB Storage</li>
-						<li>✅ 5 Users</li>
-						<li>
-							✅ Phone &amp; Email<br />
-							Support
-						</li>
-					</ul>
-					<button class="plan-button">Sign Up</button>
-				</div>
-				<div class="pricing-plan" id="three">
-					<div class="plan-title">Adventurer</div>
-					<div class="plan-price">$69/month</div>
-					<ul class="plan-features">
-						<li>✅ 100GB Storage</li>
-						<li>✅ 10 Users</li>
-						<li>✅ 24/7 Support</li>
-					</ul>
-					<button class="plan-button">Sign Up</button>
+
+				<div class="plans yearly">
+					<div class="pricing-plan one">
+						<h4>Sampler</h4>
+						<h2>$313/<small>year</small></h2>
+						<ul class="plan-features">
+							<li>A first taste of the city.</li>
+							<li>3 to 4 local favorites, such as a snack, a small-batch treat, and a handmade item.</li>
+							<li>Plus a card about the neighborhood the products came from.</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
+					<div class="pricing-plan two">
+						<h4>Explorer</h4>
+						<h2>$529/<small>year</small></h2>
+						<ul class="plan-features">
+							<li>The Full Experience</li>
+							<li>5 to 7 hand-picked items from local food makers, shops, and artists.</li>
+							<li>Plus a city guide with stories from the makers and tips for visiting.</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
+					<div class="pricing-plan three">
+						<h4>Adventurer</h4>
+						<h2>$745/<small>year</small></h2>
+						<ul class="plan-features">
+							<li>The Ultimate City Experience</li>
+							<li>8-10 Items, Including Full-Sized Premium Products</li>
+							<li>Plus the City Guide and Early Access to New Cities</li>
+							<li>Get to Vote on the Next City</li>
+						</ul>
+						<button class="sign-up" id="pricing-btn">Sign Up</button>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -93,5 +135,6 @@
 		</footer>
 		<div class="cover invisible"></div>
 		<script src="../js/background.js"></script>
+		<script src="../js/pricing.js"></script>
 	</body>
 </html>
