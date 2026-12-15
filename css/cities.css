@@ -1,17 +1,186 @@
 body {
-    background-color: var(--main-bg);
+	background-color: var(--main-bg);
 }
 
 .navbar-container {
-    position: relative;
+	position: relative;
 }
+
+.header-txt {
+	color: white;
+	text-align: center;
+	padding: 2rem 1rem 0;
+}
+
+.header-txt h2 {
+	font-size: clamp(1.75rem, 5vw, 4rem);
+	color: var(--main-color);
+	margin: 0 0 1.5rem;
+}
+
+/* ---------- Mosaic ---------- */
 
 .photo-display {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+	--tile: clamp(140px, 18vw, 260px);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	grid-auto-rows: var(--tile);
+	grid-auto-flow: dense;
+	gap: 0.75rem;
+	width: min(95%, 1800px);
+	margin: 0 auto 4rem;
 }
 
-.photo-display img {
-    min-width: 0;
+.tile {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	border-radius: 12px;
+	border: 1px solid rgba(17, 70, 182, 0.6);
+	animation: fade-in 0.9s ease backwards;
+}
+
+.tile.big {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+.tile.wide {
+	grid-column: span 2;
+}
+
+.tile.tall {
+	grid-row: span 2;
+}
+
+.tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: brightness(0.75);
+	transition:
+		transform 0.5s ease,
+		filter 0.5s ease;
+}
+
+.tile figcaption {
+	position: absolute;
+	inset: auto 0 0 0;
+	padding: 2rem 1rem 0.9rem;
+	display: flex;
+	flex-direction: column;
+	background: linear-gradient(to top, rgba(0, 6, 24, 0.9), transparent);
+	color: white;
+	pointer-events: none;
+}
+
+.tile .city {
+	font-size: clamp(1rem, 1.6vw, 1.5rem);
+	color: var(--main-color);
+}
+
+.tile .state {
+	font-size: clamp(0.75rem, 1.1vw, 1rem);
+	font-weight: normal;
+	opacity: 0.85;
+}
+
+.tile .desc {
+	margin: 0.4rem 0 0;
+	font-size: clamp(0.8rem, 1.1vw, 1rem);
+	font-weight: normal;
+	line-height: 1.35;
+	color: rgb(230, 238, 255);
+	max-height: 0;
+	opacity: 0;
+	transform: translateY(0.6rem);
+	transition:
+		max-height 0.3s ease,
+		opacity 0.3s ease,
+		transform 0.3s ease;
+}
+
+.tile:hover .desc,
+.tile:focus-within .desc {
+	max-height: 8rem;
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.tile:hover img,
+.tile:focus-within img {
+	transform: scale(1.06);
+	filter: brightness(0.95);
+}
+
+/* Dim every other tile while one is hovered or focused */
+.photo-display:has(.tile:hover) .tile:not(:hover) img,
+.photo-display:has(.tile:focus-within) .tile:not(:focus-within) img {
+	filter: brightness(0.45);
+}
+
+.tile:focus-visible {
+	outline: 2px solid var(--main-color);
+	outline-offset: 3px;
+}
+
+/* Stagger the tiles in */
+.tile:nth-child(1) { animation-delay: 0.05s; }
+.tile:nth-child(2) { animation-delay: 0.1s; }
+.tile:nth-child(3) { animation-delay: 0.15s; }
+.tile:nth-child(4) { animation-delay: 0.2s; }
+.tile:nth-child(5) { animation-delay: 0.25s; }
+.tile:nth-child(6) { animation-delay: 0.3s; }
+.tile:nth-child(7) { animation-delay: 0.35s; }
+.tile:nth-child(8) { animation-delay: 0.4s; }
+
+/* Desktop: pin each tile so the 4 x 4 grid has no holes.
+   Row 1-2: Chattanooga (big) | Austin / Duluth | Charleston (tall)
+   Row 3-4: Providence (tall) | Santa Fe (tall) | New Orleans / Savannah (wide) */
+@media (min-width: 851px) {
+	.tile:nth-child(1) { grid-area: 1 / 1 / 3 / 3; } /* Chattanooga */
+	.tile:nth-child(2) { grid-area: 1 / 3 / 2 / 4; } /* Austin */
+	.tile:nth-child(3) { grid-area: 1 / 4 / 3 / 5; } /* Charleston */
+	.tile:nth-child(4) { grid-area: 2 / 3 / 3 / 4; } /* Duluth */
+	.tile:nth-child(5) { grid-area: 3 / 3 / 4 / 5; } /* New Orleans */
+	.tile:nth-child(6) { grid-area: 3 / 1 / 5 / 2; } /* Providence */
+	.tile:nth-child(7) { grid-area: 3 / 2 / 5 / 3; } /* Santa Fe */
+	.tile:nth-child(8) { grid-area: 4 / 3 / 5 / 5; } /* Savannah */
+}
+
+@media (max-width: 850px) {
+	.photo-display {
+		grid-template-columns: repeat(2, 1fr);
+		--tile: clamp(140px, 28vw, 220px);
+	}
+}
+
+@media (max-width: 480px) {
+	.photo-display {
+		grid-template-columns: 1fr;
+		grid-auto-rows: 200px;
+		gap: 0.6rem;
+	}
+
+	.tile.big,
+	.tile.wide {
+		grid-column: span 1;
+	}
+
+	.tile.big,
+	.tile.tall {
+		grid-row: span 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tile {
+		animation: none;
+	}
+
+	.tile img,
+	.tile .desc {
+		transition: none;
+	}
 }

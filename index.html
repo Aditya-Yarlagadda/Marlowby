@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Marlowby | Explore Magnificent Cites, One Box at a Time</title>
-		<link rel="stylesheet" href="../css/nav.css" />
+		<link rel="stylesheet" href="./css/nav.css" />
 		<link rel="stylesheet" href="./css/index.css" />
 		<link rel="icon" type="image/png" href="./assets/images/favicon.svg" />
 		<link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
@@ -65,6 +65,67 @@
 			</div>
 		</section>
 
+		<section class="flow-container">
+			<div class="flow" id="how-it-works">
+				<h1>How It Works</h1>
+				<p class="flow-subtitle">From local storefronts, through our box, to your door.</p>
+				<button class="flow-pause" type="button" aria-pressed="false" aria-label="Pause animation">
+					<svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+					<svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+				</button>
+				<div class="flow-diagram" aria-label="Local businesses send products to Marlowby, and Marlowby ships a box to you">
+					<div class="flow-node" data-step="1">
+						<div class="flow-icon">
+							<svg viewBox="0 0 64 64" aria-hidden="true">
+								<path d="M8 26 L14 10 H50 L56 26 Z" />
+								<path d="M8 26 Q14 34 20 26 Q26 34 32 26 Q38 34 44 26 Q50 34 56 26" />
+								<path d="M12 30 V54 H52 V30" />
+								<rect x="24" y="38" width="16" height="16" />
+								<path d="M30 46 h4" />
+							</svg>
+						</div>
+						<h3>Local Businesses</h3>
+						<p>Makers, shops, and artists in each city hand-pick their favorites.</p>
+					</div>
+
+					<div class="flow-path">
+						<span class="flow-track"></span>
+						<span class="parcel parcel-one" aria-hidden="true">
+							<svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+						</span>
+					</div>
+
+					<div class="flow-node flow-node-hub" data-step="2">
+						<div class="flow-icon">
+							<img src="./assets/images/logo.svg" alt="" />
+						</div>
+						<h3>Marlowby</h3>
+						<p>We gather, curate, and pack everything into one box.</p>
+					</div>
+
+					<div class="flow-path">
+						<span class="flow-track"></span>
+						<span class="parcel parcel-two" aria-hidden="true">
+							<svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>
+						</span>
+					</div>
+
+					<div class="flow-node" data-step="3">
+						<div class="flow-icon">
+							<svg viewBox="0 0 64 64" aria-hidden="true">
+								<path d="M8 32 L32 10 L56 32" />
+								<path d="M14 28 V54 H50 V28" />
+								<rect x="26" y="38" width="12" height="16" />
+								<path d="M40 14 V22" />
+							</svg>
+						</div>
+						<h3>You</h3>
+						<p>A new city lands on your doorstep every month.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
 		<footer class="footer">
 			<div class="footer-top">
 				<img src="./assets/images/logo.svg" alt="Marlowby Logo" class="logo" />
@@ -83,5 +144,6 @@
 		</footer>
 		<div class="cover invisible"></div>
 		<script src="./js/background.js"></script>
+		<script src="./js/flow.js"></script>
 	</body>
 </html>
