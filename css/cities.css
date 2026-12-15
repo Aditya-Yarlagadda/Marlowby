@@ -5,3 +5,13 @@ body {
 .navbar-container {
     position: relative;
 }
+
+.photo-display {
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.photo-display img {
+    min-width: 0;
+}
