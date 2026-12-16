@@ -1,7 +1,933 @@
 body {
-    background-color: var(--main-bg)
+	background-color: var(--main-bg);
 }
 
 .navbar-container {
-    position: relative;
+	position: relative;
+}
+
+/* ---------- How It Works page ---------- */
+
+.journey {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 5rem;
+	color: white;
+}
+
+.journey-intro {
+	text-align: center;
+	margin-bottom: 3rem;
+	animation:
+		fade-in 0.9s ease 0.2s backwards,
+		slide-in 1.1s ease 0.2s backwards;
+}
+
+.journey-intro h1 {
+	font-size: clamp(1.75rem, 5vw, 4rem);
+	color: var(--main-color);
+	margin: 0 0 0.5rem;
+}
+
+.journey-intro p {
+	font-size: clamp(1rem, 2vw, 1.4rem);
+	color: rgb(128, 152, 200);
+	margin: 0;
+}
+
+/* Timeline */
+.steps {
+	--marker: clamp(3rem, 6vw, 4.5rem);
+	--line: 2px;
+	position: relative;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.steps::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: var(--line);
+	translate: -50% 0;
+	background: linear-gradient(to bottom, transparent, rgb(72, 130, 179) 8%, rgb(72, 130, 179) 92%, transparent);
+	opacity: 0.6;
+}
+
+.step {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr var(--marker) 1fr;
+	column-gap: 2rem;
+	align-items: center;
+	padding: 1.5rem 0;
+}
+
+.step-marker {
+	grid-column: 2;
+	width: var(--marker);
+	aspect-ratio: 1 / 1;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: rgb(3, 14, 63);
+	border: 1px solid rgb(72, 130, 179);
+	color: var(--main-color);
+	font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+	box-shadow: 0 0 0 0 rgba(29, 126, 253, 0);
+	transition: box-shadow 0.6s ease;
+}
+
+.step-body {
+	padding: 1.5rem 1.75rem;
+	border: 1px solid rgb(17, 70, 182);
+	border-radius: 14px;
+	background: rgba(15, 42, 116, 0.25);
+}
+
+.step-body h2 {
+	margin: 0 0 0.5rem;
+	font-size: clamp(1.2rem, 2.4vw, 1.75rem);
+	color: var(--main-color);
+}
+
+.step-body p {
+	margin: 0;
+	font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+	font-weight: normal;
+	line-height: 1.55;
+	color: rgb(200, 214, 245);
+}
+
+/* Alternate sides: odd steps on the left, even on the right */
+.step:nth-child(odd) .step-body {
+	grid-column: 1;
+	grid-row: 1;
+	text-align: right;
+}
+
+.step:nth-child(even) .step-body {
+	grid-column: 3;
+	grid-row: 1;
+}
+
+/* Optional photo slot takes the empty side */
+.step-media {
+	grid-row: 1;
+	border-radius: 14px;
+	overflow: hidden;
+	aspect-ratio: 4 / 3;
+}
+
+.step:nth-child(odd) .step-media {
+	grid-column: 3;
+}
+
+.step:nth-child(even) .step-media {
+	grid-column: 1;
+}
+
+.step-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	filter: brightness(0.8);
+}
+
+/* Call to action */
+.journey-cta {
+	text-align: center;
+	margin-top: 3rem;
+}
+
+.journey-cta p {
+	font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+	color: var(--main-color);
+	margin: 0 0 0.5rem;
+}
+
+.journey-cta .sign-up {
+	animation: none;
+	cursor: pointer;
+}
+
+/* ---------- Our Mission ---------- */
+.mission {
+	border-top: 1px solid rgb(17, 70, 182);
+	background: linear-gradient(to bottom, rgba(15, 42, 116, 0.22), rgba(15, 42, 116, 0.08));
+	padding: 4rem 1.5rem 5rem;
+}
+
+.mission-inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	gap: 3rem;
+	align-items: center;
+	color: white;
+}
+
+.mission-text {
+	text-align: left;
+}
+
+/* Photo slot: swap the placeholder for an <img> and the styles still apply */
+.mission-media {
+	border-radius: 14px;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+}
+
+.mission-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	filter: brightness(0.8);
+}
+
+.photo-placeholder {
+	width: 100%;
+	height: 100%;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	gap: 0.75rem;
+	border: 2px dashed rgba(128, 168, 255, 0.5);
+	border-radius: 14px;
+	background: rgba(3, 14, 63, 0.6);
+	color: rgba(177, 208, 255, 0.7);
+	font-size: clamp(0.85rem, 1.3vw, 1rem);
+	box-sizing: border-box;
+}
+
+.photo-placeholder svg {
+	width: clamp(2.5rem, 5vw, 4rem);
+	height: auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.mission h2 {
+	font-size: clamp(1.6rem, 4vw, 3rem);
+	color: var(--main-color);
+	margin: 0 0 1.25rem;
+	position: relative;
+	display: inline-block;
+	padding-bottom: 0.6rem;
+}
+
+/* Short underline accent under the heading */
+.mission h2::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 3rem;
+	height: 3px;
+	border-radius: 2px;
+	background: rgb(128, 168, 255);
+}
+
+.mission p {
+	margin: 0;
+	font-size: clamp(1rem, 1.6vw, 1.2rem);
+	font-weight: normal;
+	line-height: 1.65;
+	color: rgb(200, 214, 245);
+}
+
+/* ---------- Scroll reveal (js/reveal.js adds .reveal, then .in) ---------- */
+.reveal .step-body,
+.reveal .step-media,
+.reveal .step-marker,
+.journey-cta.reveal > *,
+.mission-inner.reveal > * {
+	opacity: 0;
+}
+
+.mission-inner.reveal > * {
+	translate: 0 1.5rem;
+}
+
+.mission-inner.reveal.in > * {
+	opacity: 1;
+	translate: 0 0;
+	transition:
+		opacity 0.7s ease,
+		translate 0.7s ease;
+}
+
+.mission-inner.reveal.in p {
+	transition-delay: 0.15s;
+}
+
+.step.reveal:nth-child(odd) .step-body,
+.step.reveal:nth-child(even) .step-media {
+	translate: -3rem 0;
+}
+
+.step.reveal:nth-child(even) .step-body,
+.step.reveal:nth-child(odd) .step-media {
+	translate: 3rem 0;
+}
+
+.step.reveal .step-marker {
+	scale: 0.6;
+}
+
+.journey-cta.reveal > * {
+	translate: 0 1.5rem;
+}
+
+.reveal.in .step-body,
+.reveal.in .step-media,
+.reveal.in .step-marker,
+.journey-cta.reveal.in > * {
+	opacity: 1;
+	translate: 0 0;
+	scale: 1;
+	transition:
+		opacity 0.7s ease,
+		translate 0.7s ease,
+		scale 0.5s ease;
+}
+
+.step.reveal.in .step-marker {
+	box-shadow: 0 0 1.5rem 0.15rem rgba(29, 126, 253, 0.55);
+	transition-delay: 0.15s;
+}
+
+.reveal.in .step-body {
+	transition-delay: 0.1s;
+}
+
+.journey-cta.reveal.in .sign-up {
+	transition-delay: 0.15s;
+}
+
+@media (max-width: 850px) {
+	.steps::before {
+		left: calc(var(--marker) / 2);
+	}
+
+	.step {
+		grid-template-columns: var(--marker) 1fr;
+		column-gap: 1.25rem;
+		align-items: start;
+	}
+
+	.step-marker {
+		grid-column: 1;
+	}
+
+	.step:nth-child(odd) .step-body,
+	.step:nth-child(even) .step-body {
+		grid-column: 2;
+		text-align: left;
+	}
+
+	.step:nth-child(odd) .step-media,
+	.step:nth-child(even) .step-media {
+		grid-column: 2;
+		grid-row: 2;
+		margin-top: 1rem;
+	}
+
+	.mission-inner {
+		grid-template-columns: 1fr;
+		gap: 2rem;
+	}
+
+	.mission-media {
+		aspect-ratio: 16 / 10;
+		max-width: 28rem;
+		width: 100%;
+		margin: 0 auto;
+	}
+
+	.mission-text {
+		text-align: center;
+	}
+
+	.mission h2::after {
+		left: 50%;
+		translate: -50% 0;
+	}
+
+	/* On narrow screens everything rises from below instead of sliding in */
+	.step.reveal:nth-child(odd) .step-body,
+	.step.reveal:nth-child(even) .step-body,
+	.step.reveal:nth-child(odd) .step-media,
+	.step.reveal:nth-child(even) .step-media {
+		translate: 0 2rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.journey-intro {
+		animation: none;
+	}
+
+	.reveal .step-body,
+	.reveal .step-media,
+	.reveal .step-marker,
+	.journey-cta.reveal > *,
+	.mission-inner.reveal > * {
+		opacity: 1;
+		translate: 0 0;
+		scale: 1;
+		transition: none;
+	}
+}
+
+/* ---------- Step illustrations (inline SVG, CSS-driven) ---------- */
+.step-media.step-anim {
+	aspect-ratio: auto;
+	padding: 1rem;
+	box-sizing: border-box;
+	background: rgba(3, 14, 63, 0.45);
+	border: 1px solid rgba(17, 70, 182, 0.6);
+}
+
+.step-anim .anim {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Pixel transform origins in the SVGs are in drawing (viewBox) units */
+.step-anim .anim * {
+	transform-box: view-box;
+}
+
+/* These use keyword origins relative to the shape itself */
+.anim-plans .plan-card,
+.anim-box .box-lid,
+.anim-ship .hub .ring {
+	transform-box: fill-box;
+}
+
+/* Only run while the step is on screen */
+.step:not(.in) .anim,
+.step:not(.in) .anim * {
+	animation-play-state: paused;
+}
+
+/* --- 1) Pick Your Plan: cards take turns --- */
+.anim-plans .card-bg {
+	fill: rgba(15, 42, 116, 0.55);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.5;
+}
+
+.anim-plans .card-2 .card-bg {
+	stroke: rgba(255, 205, 112, 0.8);
+}
+
+.anim-plans .bar {
+	fill: rgba(177, 208, 255, 0.35);
+}
+
+.anim-plans .price {
+	fill: rgba(255, 205, 112, 0.75);
+}
+
+.anim-plans .btn {
+	fill: rgba(72, 130, 179, 0.8);
+}
+
+.anim-plans .plan-card {
+	transform-origin: center;
+	opacity: 0; /* hidden until its turn in the cycle */
+	animation: plan-cycle 6s ease-in-out infinite;
+}
+
+.anim-plans .card-2 { animation-delay: 2s; }
+.anim-plans .card-3 { animation-delay: 4s; }
+
+@keyframes plan-cycle {
+	0% { opacity: 0; translate: 40px 0; scale: 0.92; filter: drop-shadow(0 0 0 rgba(255, 205, 112, 0)); }
+	6% { opacity: 1; translate: 0 0; scale: 1; filter: drop-shadow(0 0 0 rgba(255, 205, 112, 0)); }
+	12%, 24% { opacity: 1; translate: 0 0; scale: 1; filter: drop-shadow(0 0 14px rgba(255, 205, 112, 0.7)); }
+	30%, 100% { opacity: 0; translate: -40px 0; scale: 0.92; filter: drop-shadow(0 0 0 rgba(255, 205, 112, 0)); }
+}
+
+/* --- Shared map styling --- */
+.anim-map .us {
+	fill: rgba(128, 168, 255, 0.09);
+	stroke: rgba(128, 168, 255, 0.45);
+	stroke-width: 1.2;
+	stroke-linejoin: round;
+}
+
+.anim-map .dot {
+	fill: rgb(255, 205, 112);
+	stroke: rgb(0, 6, 24);
+	stroke-width: 1.5;
+}
+
+.anim-map .halo {
+	fill: rgba(255, 205, 112, 0.22);
+}
+
+/* --- 2) Curating a City: path draws city to city --- */
+.anim-map .route {
+	fill: none;
+	stroke: rgb(255, 205, 112);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	animation: draw-route 11.1s linear infinite;
+}
+
+@keyframes draw-route {
+	0%, 3% { stroke-dashoffset: var(--len); opacity: 1; }
+	72%, 90% { stroke-dashoffset: 0; opacity: 1; }
+	95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+.anim-map .city-mark {
+	animation: city-1 11.1s linear infinite;
+}
+
+@keyframes city-1 {
+	0%, 3.0% { opacity: 0; }
+	8.5%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-1 { animation-name: city-1; }
+
+@keyframes city-2 {
+	0%, 8.5% { opacity: 0; }
+	14.0%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-2 { animation-name: city-2; }
+
+@keyframes city-3 {
+	0%, 9.8% { opacity: 0; }
+	15.3%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-3 { animation-name: city-3; }
+
+@keyframes city-4 {
+	0%, 18.3% { opacity: 0; }
+	23.8%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-4 { animation-name: city-4; }
+
+@keyframes city-5 {
+	0%, 25.1% { opacity: 0; }
+	30.6%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-5 { animation-name: city-5; }
+
+@keyframes city-6 {
+	0%, 34.7% { opacity: 0; }
+	40.2%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-6 { animation-name: city-6; }
+
+@keyframes city-7 {
+	0%, 52.5% { opacity: 0; }
+	58.0%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-7 { animation-name: city-7; }
+
+@keyframes city-8 {
+	0%, 72.0% { opacity: 0; }
+	77.5%, 90% { opacity: 1; }
+	95%, 100% { opacity: 0; }
+}
+.anim-map .m-8 { animation-name: city-8; }
+
+/* --- 3) Shipping the Box: parcels leave Dallas --- */
+.anim-ship .trail {
+	fill: none;
+	stroke: rgba(177, 208, 255, 0.28);
+	stroke-width: 1.2;
+}
+
+.anim-ship .comet {
+	fill: none;
+	stroke: rgb(255, 205, 112);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	opacity: 0;
+	animation: comet 6.7s linear infinite;
+}
+
+@keyframes comet {
+	0% { stroke-dashoffset: 14; opacity: 0; }
+	2% { opacity: 1; }
+	24% { stroke-dashoffset: calc(-1 * var(--len)); opacity: 1; }
+	26%, 100% { stroke-dashoffset: calc(-1 * var(--len)); opacity: 0; }
+}
+
+.anim-ship .dest {
+	animation: dest-pop 6.7s ease-out infinite;
+}
+
+@keyframes dest-pop {
+	0%, 23% { opacity: 0; }
+	29%, 85% { opacity: 1; }
+	90%, 100% { opacity: 0; }
+}
+
+.anim-ship .hub .ring {
+	fill: none;
+	stroke: rgba(255, 205, 112, 0.7);
+	stroke-width: 1.5;
+	transform-origin: center;
+	animation: hub-ring 2.4s ease-out infinite;
+}
+
+.anim-ship .hub .ring-2 {
+	animation-delay: 1.2s;
+}
+
+@keyframes hub-ring {
+	0% { scale: 1; opacity: 0.8; }
+	100% { scale: 2.6; opacity: 0; }
+}
+
+
+/* --- 4) Open Your Box: lid lifts, items rise out --- */
+.anim-box .box-inside {
+	fill: rgb(3, 14, 63);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.2;
+}
+
+.anim-box .box-front {
+	fill: rgba(15, 42, 116, 0.75);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.5;
+}
+
+.anim-box .box-stripe {
+	fill: rgba(255, 205, 112, 0.7);
+}
+
+.anim-box .box-lid {
+	fill: rgba(15, 42, 116, 0.95);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.5;
+	transform-origin: 50% 100%;
+	animation: lid-open 8s ease-in-out infinite;
+}
+
+@keyframes lid-open {
+	0%, 4% { translate: 0 0; scale: 1 1; }
+	14%, 84% { translate: 0 -22px; scale: 0.94 0.3; }
+	94%, 100% { translate: 0 0; scale: 1 1; }
+}
+
+.anim-box .item {
+	animation: item-1 8s ease-out infinite;
+}
+
+.anim-box .fill-soft {
+	fill: rgba(177, 208, 255, 0.28);
+	stroke: rgb(255, 205, 112);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+
+.anim-box .fill-gold {
+	fill: rgb(255, 205, 112);
+	stroke: rgb(0, 6, 24);
+	stroke-width: 1;
+	stroke-linejoin: round;
+}
+
+.anim-box .line {
+	fill: none;
+	stroke: rgb(255, 205, 112);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.anim-box .line.thin {
+	stroke-width: 1.2;
+	stroke: rgba(255, 205, 112, 0.7);
+}
+
+.anim-box .line.dark {
+	stroke: rgb(0, 6, 24);
+	stroke-width: 1.5;
+}
+
+@keyframes item-1 {
+	0%, 16% { opacity: 0; translate: 0 var(--rise); }
+	24%, 78% { opacity: 1; translate: 0 0; }
+	84%, 100% { opacity: 0; translate: 0 0; }
+}
+.anim-box .item-1 { animation-name: item-1; }
+
+@keyframes item-2 {
+	0%, 23% { opacity: 0; translate: 0 var(--rise); }
+	31%, 78% { opacity: 1; translate: 0 0; }
+	84%, 100% { opacity: 0; translate: 0 0; }
+}
+.anim-box .item-2 { animation-name: item-2; }
+
+@keyframes item-3 {
+	0%, 30% { opacity: 0; translate: 0 var(--rise); }
+	38%, 78% { opacity: 1; translate: 0 0; }
+	84%, 100% { opacity: 0; translate: 0 0; }
+}
+.anim-box .item-3 { animation-name: item-3; }
+
+@keyframes item-4 {
+	0%, 37% { opacity: 0; translate: 0 var(--rise); }
+	45%, 78% { opacity: 1; translate: 0 0; }
+	84%, 100% { opacity: 0; translate: 0 0; }
+}
+.anim-box .item-4 { animation-name: item-4; }
+
+/* --- 5) Meet the Makers: three workbench scenes --- */
+.anim-makers .bench {
+	stroke: rgba(128, 168, 255, 0.4);
+	stroke-width: 1.5;
+}
+
+.anim-makers .fill-dim {
+	fill: rgba(15, 42, 116, 0.7);
+}
+
+.anim-makers .stroke-blue {
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.3;
+}
+
+.anim-makers .fill-gold {
+	fill: rgb(255, 205, 112);
+	stroke: rgb(0, 6, 24);
+	stroke-width: 1;
+}
+
+.anim-makers .fill-gold.soft {
+	fill: rgba(255, 205, 112, 0.7);
+	stroke: none;
+}
+
+.anim-makers .fill-soft {
+	fill: rgba(177, 208, 255, 0.35);
+	stroke: rgb(255, 205, 112);
+	stroke-width: 1.4;
+	stroke-linejoin: round;
+}
+
+.anim-makers .line {
+	fill: none;
+	stroke: rgb(255, 205, 112);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+.anim-makers .line.dark {
+	stroke: rgb(0, 6, 24);
+}
+
+.anim-makers .flame {
+	fill: none;
+	stroke: rgb(255, 205, 112);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	transform-origin: 240px 232px;
+	animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+	from { scale: 1 1; opacity: 0.7; }
+	to { scale: 1.08 1.2; opacity: 1; }
+}
+
+.anim-makers .pot {
+	animation: pot-rock 2.6s ease-in-out infinite;
+}
+
+@keyframes pot-rock {
+	0%, 100% { rotate: -3deg; }
+	50% { rotate: 3deg; }
+}
+
+.anim-makers .hand {
+	animation: hand-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes hand-bob {
+	0%, 100% { translate: 0 0; }
+	50% { translate: -4px 5px; }
+}
+
+.anim-makers .steam {
+	fill: none;
+	stroke: rgba(177, 208, 255, 0.8);
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	opacity: 0;
+	animation: steam 2.4s ease-out infinite;
+}
+
+.anim-makers .s2 { animation-delay: 0.8s; }
+.anim-makers .s3 { animation-delay: 1.6s; }
+
+@keyframes steam {
+	0% { translate: 0 6px; opacity: 0; }
+	25% { opacity: 0.8; }
+	100% { translate: 0 -26px; opacity: 0; }
+}
+
+.anim-makers .flap {
+	animation: flap-fold 5s ease-in-out infinite;
+}
+
+@keyframes flap-fold {
+	0%, 12% { scale: 1 1; }
+	32%, 86% { scale: 1 0; }
+	96%, 100% { scale: 1 1; }
+}
+
+.anim-makers .tape {
+	animation: tape-draw 5s ease-in-out infinite;
+}
+
+@keyframes tape-draw {
+	0%, 38% { scale: 1 0; opacity: 0; }
+	40% { opacity: 1; }
+	58%, 86% { scale: 1 1; opacity: 1; }
+	92%, 100% { scale: 1 1; opacity: 0; }
+}
+
+/* --- 6) Keep Exploring: box in front of crossfading skylines --- */
+.anim-explore .sky {
+	fill: rgba(128, 168, 255, 0.14);
+	stroke: rgba(128, 168, 255, 0.5);
+	stroke-width: 1.2;
+	stroke-linejoin: round;
+	animation: sky-1 14s ease-in-out infinite;
+}
+
+.anim-explore .skylines {
+	animation: sky-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes sky-drift {
+	from { translate: -6px 0; }
+	to { translate: 6px 0; }
+}
+
+.anim-explore .ground {
+	stroke: rgba(128, 168, 255, 0.45);
+	stroke-width: 1.5;
+}
+
+.anim-explore .ebox-front {
+	fill: rgba(15, 42, 116, 0.95);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.5;
+}
+
+.anim-explore .ebox-stripe {
+	fill: rgba(255, 205, 112, 0.75);
+}
+
+.anim-explore .ebox-lid {
+	fill: rgb(3, 14, 63);
+	stroke: rgb(72, 130, 179);
+	stroke-width: 1.5;
+}
+
+.anim-explore .ebox {
+	animation: box-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes box-pulse {
+	0%, 70%, 100% { scale: 1; }
+	80% { scale: 1.05; }
+}
+
+@keyframes sky-1 {
+	0%, 17% { opacity: 1; }
+	25%, 92% { opacity: 0; }
+	100% { opacity: 1; }
+}
+.anim-explore .sky-1 { animation-name: sky-1; }
+
+@keyframes sky-2 {
+	0%, 17% { opacity: 0; }
+	25%, 42% { opacity: 1; }
+	50%, 100% { opacity: 0; }
+}
+.anim-explore .sky-2 { animation-name: sky-2; }
+
+@keyframes sky-3 {
+	0%, 42% { opacity: 0; }
+	50%, 67% { opacity: 1; }
+	75%, 100% { opacity: 0; }
+}
+.anim-explore .sky-3 { animation-name: sky-3; }
+
+@keyframes sky-4 {
+	0%, 67% { opacity: 0; }
+	75%, 92% { opacity: 1; }
+	100%, 100% { opacity: 0; }
+}
+.anim-explore .sky-4 { animation-name: sky-4; }
+
+/* ---------- Reduced motion: keep this block LAST so it wins over every
+   step animation above (static fallbacks instead of motion) ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.step-anim .anim,
+	.step-anim .anim * {
+		animation: none;
+	}
+
+	.anim-plans .card-2 {
+		opacity: 1; /* one card showing */
+	}
+
+	.anim-ship .hub .ring {
+		opacity: 0; /* no pulsing ring */
+	}
+
+	.anim-box .box-lid {
+		translate: 0 -22px; /* box open with everything out */
+		scale: 0.94 0.3;
+	}
+
+	.anim-makers .steam {
+		opacity: 0.6; /* steam shown still */
+	}
+
+	.anim-makers .flap {
+		scale: 1 0; /* box closed and taped */
+	}
+
+	.anim-makers .tape {
+		opacity: 1;
+	}
+
+	.anim-explore .sky-2,
+	.anim-explore .sky-3,
+	.anim-explore .sky-4 {
+		opacity: 0; /* one skyline only */
+	}
 }

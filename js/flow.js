@@ -25,7 +25,7 @@ if (about) {
 	});
 }
 
-// Starts the "How It Works" animation once the section scrolls into view,
+// Starts the "The Journey" animation once the section scrolls into view,
 // and wires the pause/play button.
 const flow = document.querySelector(".flow-diagram");
 
