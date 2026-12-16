@@ -79,7 +79,7 @@ body {
 }
 
 .about-container {
-	margin-top: 2rem;
+	scroll-margin-top: 2rem; /* down-arrow lands a little above the photo */
 	width: 100%;
 	justify-content: center;
 	background-color: var(--main-bg);
@@ -129,16 +129,57 @@ body {
 	text-decoration: none;
 }
 
-.ease-in {
-	animation:
-		fade-in 2s ease-out,
-		slide-in 2s ease-out;
+/* About section reveal: hidden until js/flow.js adds .reveal, shown with .in */
+.about.reveal .about-txt > *,
+.about.reveal img {
+	opacity: 0;
+	translate: 0 2.5rem;
+}
+
+.about.reveal img {
+	translate: 3rem 0;
+}
+
+/* Transition only on the way in, so hiding at load is instant (no flash) */
+.about.reveal.in .about-txt > *,
+.about.reveal.in img {
+	opacity: 1;
+	translate: 0 0;
+	transition:
+		opacity 0.8s ease,
+		translate 0.8s ease;
+}
+
+/* Stagger: heading, paragraph, button, then the photo */
+.about.reveal.in .about-txt > :nth-child(2) {
+	transition-delay: 0.15s;
+}
+
+.about.reveal.in .about-txt > :nth-child(3) {
+	transition-delay: 0.3s;
+}
+
+.about.reveal.in img {
+	transition-delay: 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.about.reveal .about-txt > *,
+	.about.reveal img {
+		opacity: 1;
+		translate: 0 0;
+		transition: none;
+	}
 }
 
 @media (max-width: 1030px) {
 	.about {
 		display: flex;
 		flex-direction: column;
+	}
+
+	.about.reveal img {
+		translate: 0 2.5rem;
 	}
 
 	.about img {

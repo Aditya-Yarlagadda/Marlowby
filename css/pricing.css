@@ -13,6 +13,11 @@ body {
 	position: relative;
 }
 
+.pricing-page {
+	/* Secondary text is dimmer than headings, plan names, and prices */
+	--muted-text: rgb(128, 152, 200);
+}
+
 .pricing-title {
 	color: rgb(177, 208, 255);
 	text-align: center;
@@ -25,6 +30,10 @@ body {
 .pricing-title h2 {
 	font-size: clamp(1.75rem, 5vw, 4rem);
 	margin-bottom: 1rem;
+}
+
+.pricing-title p {
+	color: var(--muted-text);
 }
 
 .accent {
@@ -190,6 +199,7 @@ body {
 }
 
 .pricing-plan li {
+	color: var(--muted-text);
 	position: relative;
 	padding-left: 1.75rem;
 	padding-right: 1rem;
@@ -210,8 +220,7 @@ body {
 .billing-note {
 	margin: 0.25rem 0 0;
 	font-size: clamp(0.75rem, 1.5vw, 1.1rem);
-	color: rgb(156, 199, 255);
-	opacity: 0.85;
+	color: var(--muted-text);
 }
 
 .pricing-policy {
@@ -219,18 +228,18 @@ body {
 	margin: 3rem auto 2rem;
 	padding: 0 1.5rem;
 	text-align: center;
-	color: rgb(177, 208, 255);
+	color: var(--muted-text);
 	font-size: clamp(0.85rem, 1.6vw, 1.15rem);
 	line-height: 1.5;
+	margin-top: 0.5rem;
 }
 
 .pricing-policy strong {
 	font-size: 1.2em;
-	color: rgb(213, 245, 255);
 }
 
 .pricing-policy a {
-	color: rgb(128, 168, 255);
+	color: rgb(150, 180, 230);
 	text-decoration: underline;
 	text-underline-offset: 3px;
 }

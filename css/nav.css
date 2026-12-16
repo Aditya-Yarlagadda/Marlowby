@@ -150,8 +150,27 @@ html {
 }
 
 .nav-links a:hover::after,
-.navlinks a:focus-visible::after {
+.nav-links a:focus-visible::after {
 	transform: scaleX(1);
+}
+
+/* Marks the page you are on (shared with the footer) */
+.nav-links a[aria-current="page"],
+.footer-links a[aria-current="page"] {
+	padding: 0.25rem 0.75rem;
+	border-radius: 6px;
+	background-color: rgb(128, 168, 255);
+	color: rgb(0, 6, 24);
+}
+
+.nav-links a[aria-current="page"]:hover,
+.footer-links a[aria-current="page"]:hover {
+	color: rgb(0, 6, 24);
+}
+
+.nav-links a[aria-current="page"]::after,
+.footer-links a[aria-current="page"]::after {
+	display: none;
 }
 
 .footer {
@@ -170,6 +189,7 @@ html {
 .footer-links {
 	margin: 2rem 0;
 	display: flex;
+	align-items: center;
 	gap: 1rem;
 }
 
@@ -198,6 +218,7 @@ html {
 .footer-links a:hover::after, .footer-links a:focus-visible::after {
 	transform: scaleX(1);
 }
+
 
 .sign-up {
 	background: rgba(15, 42, 116, 0.699);

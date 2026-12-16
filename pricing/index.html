@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Pricing | Marlowby</title>
+		<title>Plans | Marlowby</title>
 		<link rel="stylesheet" href="../css/nav.css" />
 		<link rel="stylesheet" href="../css/pricing.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
 		<link rel="icon" type="image/png" href="../assets/images/favicon.svg" />
 		<link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
 	</head>
-	<body>
+	<body class="pricing-page">
 		<div class="first-screen" id="pricing">
 			<div class="navbar-container">
 				<nav class="navbar">
@@ -31,7 +31,7 @@
 						<li><a href="../">Home</a></li>
 						<li><a href="../our-mission/">Our Mission</a></li>
 						<li><a href="../featured-cities/">Featured Cities</a></li>
-						<li><a href="./">Pricing</a></li>
+						<li><a aria-current="page" href="./">Plans</a></li>
 					</ul>
 				</nav>
 			</div>
@@ -52,7 +52,7 @@
 					<div class="pricing-plan one">
 						<h4>Sampler</h4>
 						<h2 class="accent">$29/month</h2>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn" id="Sampler-Monthly">Sign Up</button>
 						<ul class="plan-features">
 							<li>A first taste of the city.</li>
 							<li>3 to 4 local favorites, such as a snack, a small-batch treat, and a handmade item.</li>
@@ -63,7 +63,7 @@
 						<span class="best-choice">Best Choice</span>
 						<h4>Explorer</h4>
 						<h2 class="accent">$49/month</h2>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn" id="Explorer-Monthly">Sign Up</button>
 						<ul class="plan-features">
 							<li>The Full Experience</li>
 							<li>5 to 7 hand-picked items from local food makers, shops, and artists.</li>
@@ -73,7 +73,7 @@
 					<div class="pricing-plan three">
 						<h4>Adventurer</h4>
 						<h2 class="accent">$69/month</h2>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn" id="Adventurer-Monthly">Sign Up</button>
 						<ul class="plan-features">
 							<li>The Ultimate City Experience</li>
 							<li>8-10 Items, Including Full-Sized Premium Products</li>
@@ -88,7 +88,7 @@
 						<h4>Sampler</h4>
 						<h2 class="accent">$26/month</h2>
 						<p class="billing-note">Billed yearly at $313</p>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn" id="Sampler-Yearly">Sign Up</button>
 						<ul class="plan-features">
 							<li>A first taste of the city.</li>
 							<li>3 to 4 local favorites, such as a snack, a small-batch treat, and a handmade item.</li>
@@ -100,7 +100,7 @@
 						<h4>Explorer</h4>
 						<h2 class="accent">$44/month</h2>
 						<p class="billing-note">Billed yearly at $529</p>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn yearly" id="Explorer-Yearly">Sign Up</button>
 						<ul class="plan-features">
 							<li>The Full Experience</li>
 							<li>5 to 7 hand-picked items from local food makers, shops, and artists.</li>
@@ -111,7 +111,7 @@
 						<h4>Adventurer</h4>
 						<h2 class="accent">$62/month</h2>
 						<p class="billing-note">Billed yearly at $745</p>
-						<button class="sign-up pricing-btn">Sign Up</button>
+						<button class="sign-up pricing-btn yearly" id="Adventurer-Yearly">Sign Up</button>
 						<ul class="plan-features">
 							<li>The Ultimate City Experience</li>
 							<li>8-10 Items, Including Full-Sized Premium Products</li>
@@ -139,7 +139,7 @@
 				<a href="../">Home</a>
 				<a href="../our-mission/">Our Mission</a>
 				<a href="../featured-cities/">Featured Cities</a>
-				<a href="#pricing">Pricing</a>
+				<a aria-current="page" href="#pricing">Plans</a>
 			</nav>
 			<div class="footer-bottom">
 				<p>&copy; 2026 Aditya Yarlagadda & Shaan Desai</p>
