@@ -154,7 +154,6 @@ html {
 	transform: scaleX(1);
 }
 
-/* Marks the page you are on (shared with the footer) */
 .nav-links a[aria-current="page"],
 .footer-links a[aria-current="page"] {
 	padding: 0.25rem 0.75rem;
@@ -218,7 +217,6 @@ html {
 .footer-links a:hover::after, .footer-links a:focus-visible::after {
 	transform: scaleX(1);
 }
-
 
 .sign-up {
 	background: rgba(15, 42, 116, 0.699);

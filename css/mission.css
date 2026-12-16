@@ -6,8 +6,6 @@ body {
 	position: relative;
 }
 
-/* ---------- How It Works page ---------- */
-
 .journey {
 	max-width: 1100px;
 	margin: 0 auto;
@@ -35,7 +33,6 @@ body {
 	margin: 0;
 }
 
-/* Timeline */
 .steps {
 	--marker: clamp(3rem, 6vw, 4.5rem);
 	--line: 2px;
@@ -102,7 +99,6 @@ body {
 	color: rgb(200, 214, 245);
 }
 
-/* Alternate sides: odd steps on the left, even on the right */
 .step:nth-child(odd) .step-body {
 	grid-column: 1;
 	grid-row: 1;
@@ -114,7 +110,6 @@ body {
 	grid-row: 1;
 }
 
-/* Optional photo slot takes the empty side */
 .step-media {
 	grid-row: 1;
 	border-radius: 14px;
@@ -138,7 +133,6 @@ body {
 	filter: brightness(0.8);
 }
 
-/* Call to action */
 .journey-cta {
 	text-align: center;
 	margin-top: 3rem;
@@ -155,7 +149,6 @@ body {
 	cursor: pointer;
 }
 
-/* ---------- Our Mission ---------- */
 .mission {
 	border-top: 1px solid rgb(17, 70, 182);
 	background: linear-gradient(to bottom, rgba(15, 42, 116, 0.22), rgba(15, 42, 116, 0.08));
@@ -176,7 +169,6 @@ body {
 	text-align: left;
 }
 
-/* Photo slot: swap the placeholder for an <img> and the styles still apply */
 .mission-media {
 	border-radius: 14px;
 	overflow: hidden;
@@ -225,7 +217,6 @@ body {
 	padding-bottom: 0.6rem;
 }
 
-/* Short underline accent under the heading */
 .mission h2::after {
 	content: "";
 	position: absolute;
@@ -245,7 +236,6 @@ body {
 	color: rgb(200, 214, 245);
 }
 
-/* ---------- Scroll reveal (js/reveal.js adds .reveal, then .in) ---------- */
 .reveal .step-body,
 .reveal .step-media,
 .reveal .step-marker,
@@ -363,7 +353,6 @@ body {
 		translate: -50% 0;
 	}
 
-	/* On narrow screens everything rises from below instead of sliding in */
 	.step.reveal:nth-child(odd) .step-body,
 	.step.reveal:nth-child(even) .step-body,
 	.step.reveal:nth-child(odd) .step-media,
@@ -389,7 +378,6 @@ body {
 	}
 }
 
-/* ---------- Step illustrations (inline SVG, CSS-driven) ---------- */
 .step-media.step-anim {
 	aspect-ratio: auto;
 	padding: 1rem;
@@ -404,25 +392,21 @@ body {
 	height: auto;
 }
 
-/* Pixel transform origins in the SVGs are in drawing (viewBox) units */
 .step-anim .anim * {
 	transform-box: view-box;
 }
 
-/* These use keyword origins relative to the shape itself */
 .anim-plans .plan-card,
 .anim-box .box-lid,
 .anim-ship .hub .ring {
 	transform-box: fill-box;
 }
 
-/* Only run while the step is on screen */
 .step:not(.in) .anim,
 .step:not(.in) .anim * {
 	animation-play-state: paused;
 }
 
-/* --- 1) Pick Your Plan: cards take turns --- */
 .anim-plans .card-bg {
 	fill: rgba(15, 42, 116, 0.55);
 	stroke: rgb(72, 130, 179);
@@ -447,7 +431,7 @@ body {
 
 .anim-plans .plan-card {
 	transform-origin: center;
-	opacity: 0; /* hidden until its turn in the cycle */
+	opacity: 0;
 	animation: plan-cycle 6s ease-in-out infinite;
 }
 
@@ -461,7 +445,6 @@ body {
 	30%, 100% { opacity: 0; translate: -40px 0; scale: 0.92; filter: drop-shadow(0 0 0 rgba(255, 205, 112, 0)); }
 }
 
-/* --- Shared map styling --- */
 .anim-map .us {
 	fill: rgba(128, 168, 255, 0.09);
 	stroke: rgba(128, 168, 255, 0.45);
@@ -479,7 +462,6 @@ body {
 	fill: rgba(255, 205, 112, 0.22);
 }
 
-/* --- 2) Curating a City: path draws city to city --- */
 .anim-map .route {
 	fill: none;
 	stroke: rgb(255, 205, 112);
@@ -555,7 +537,6 @@ body {
 }
 .anim-map .m-8 { animation-name: city-8; }
 
-/* --- 3) Shipping the Box: parcels leave Dallas --- */
 .anim-ship .trail {
 	fill: none;
 	stroke: rgba(177, 208, 255, 0.28);
@@ -605,8 +586,6 @@ body {
 	100% { scale: 2.6; opacity: 0; }
 }
 
-
-/* --- 4) Open Your Box: lid lifts, items rise out --- */
 .anim-box .box-inside {
 	fill: rgb(3, 14, 63);
 	stroke: rgb(72, 130, 179);
@@ -701,7 +680,6 @@ body {
 }
 .anim-box .item-4 { animation-name: item-4; }
 
-/* --- 5) Meet the Makers: three workbench scenes --- */
 .anim-makers .bench {
 	stroke: rgba(128, 168, 255, 0.4);
 	stroke-width: 1.5;
@@ -816,7 +794,6 @@ body {
 	92%, 100% { scale: 1 1; opacity: 0; }
 }
 
-/* --- 6) Keep Exploring: box in front of crossfading skylines --- */
 .anim-explore .sky {
 	fill: rgba(128, 168, 255, 0.14);
 	stroke: rgba(128, 168, 255, 0.5);
@@ -892,8 +869,6 @@ body {
 }
 .anim-explore .sky-4 { animation-name: sky-4; }
 
-/* ---------- Reduced motion: keep this block LAST so it wins over every
-   step animation above (static fallbacks instead of motion) ---------- */
 @media (prefers-reduced-motion: reduce) {
 	.step-anim .anim,
 	.step-anim .anim * {
@@ -901,24 +876,24 @@ body {
 	}
 
 	.anim-plans .card-2 {
-		opacity: 1; /* one card showing */
+		opacity: 1;
 	}
 
 	.anim-ship .hub .ring {
-		opacity: 0; /* no pulsing ring */
+		opacity: 0;
 	}
 
 	.anim-box .box-lid {
-		translate: 0 -22px; /* box open with everything out */
+		translate: 0 -22px;
 		scale: 0.94 0.3;
 	}
 
 	.anim-makers .steam {
-		opacity: 0.6; /* steam shown still */
+		opacity: 0.6;
 	}
 
 	.anim-makers .flap {
-		scale: 1 0; /* box closed and taped */
+		scale: 1 0;
 	}
 
 	.anim-makers .tape {
@@ -928,6 +903,6 @@ body {
 	.anim-explore .sky-2,
 	.anim-explore .sky-3,
 	.anim-explore .sky-4 {
-		opacity: 0; /* one skyline only */
+		opacity: 0;
 	}
 }

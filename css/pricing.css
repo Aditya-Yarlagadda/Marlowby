@@ -14,7 +14,6 @@ body {
 }
 
 .pricing-page {
-	/* Secondary text is dimmer than headings, plan names, and prices */
 	--muted-text: rgb(128, 152, 200);
 }
 
@@ -134,7 +133,7 @@ body {
 		opacity 0.4s ease,
 		transform 0.4s ease,
 		visibility 0.4s;
-	
+
 }
 
 .plans.active {
@@ -160,7 +159,7 @@ body {
 
 .pricing-plan.two {
 	box-shadow: 0 0 30px rgb(103, 164, 255);
-	animation-delay: 0s; /* Best Choice card pops in first */
+	animation-delay: 0s;
 }
 
 .best-choice {
@@ -247,7 +246,6 @@ body {
 .pricing-policy a:hover {
 	color: rgb(176, 201, 255);
 }
-
 
 @media (max-width: 1050px) {
 	.plans {

@@ -1,6 +1,3 @@
-// Reveals the About section when it scrolls into view. The hidden state is
-// only applied here, so the content stays visible if this script fails to run.
-// Targets the .about block itself, independent of where the #about anchor sits.
 const about = document.querySelector(".about");
 
 if (about) {
@@ -18,15 +15,11 @@ if (about) {
 	);
 	aboutObserver.observe(about);
 
-	// The hero's down-arrow jumps here; reveal on click so the animation plays
-	// as the smooth scroll arrives rather than waiting on the observer.
 	document.querySelectorAll('a[href="#about"]').forEach((link) => {
 		link.addEventListener("click", () => setTimeout(reveal, 250));
 	});
 }
 
-// Starts the "The Journey" animation once the section scrolls into view,
-// and wires the pause/play button.
 const flow = document.querySelector(".flow-diagram");
 
 if (flow) {

@@ -79,7 +79,7 @@ body {
 }
 
 .about-container {
-	scroll-margin-top: 2rem; /* down-arrow lands a little above the photo */
+	scroll-margin-top: 2rem;
 	width: 100%;
 	justify-content: center;
 	background-color: var(--main-bg);
@@ -129,7 +129,6 @@ body {
 	text-decoration: none;
 }
 
-/* About section reveal: hidden until js/flow.js adds .reveal, shown with .in */
 .about.reveal .about-txt > *,
 .about.reveal img {
 	opacity: 0;
@@ -140,7 +139,6 @@ body {
 	translate: 3rem 0;
 }
 
-/* Transition only on the way in, so hiding at load is instant (no flash) */
 .about.reveal.in .about-txt > *,
 .about.reveal.in img {
 	opacity: 1;
@@ -150,7 +148,6 @@ body {
 		translate 0.8s ease;
 }
 
-/* Stagger: heading, paragraph, button, then the photo */
 .about.reveal.in .about-txt > :nth-child(2) {
 	transition-delay: 0.15s;
 }
@@ -202,8 +199,6 @@ body {
 		min-width: 175px
 	}
 }
-
-/* ---------- The Journey ---------- */
 
 @keyframes travel {
 	0%,
@@ -334,7 +329,6 @@ body {
 	display: block;
 }
 
-
 .flow h1 {
 	font-size: clamp(1rem, 5vw, 6rem);
 	color: rgb(177, 208, 255);
@@ -450,7 +444,6 @@ body {
 	stroke-linejoin: round;
 }
 
-/* Animation only runs once the section is scrolled into view (see js/flow.js). */
 .flow-diagram.play .flow-track {
 	animation: march 1s linear infinite;
 }
@@ -464,7 +457,6 @@ body {
 	animation-delay: calc(var(--cycle) * 0.5);
 }
 
-/* Hub glows as the first parcel arrives; consumer glows as the second arrives. */
 .flow-diagram.play .flow-node-hub {
 	animation: node-pulse var(--cycle) ease-in-out infinite;
 	animation-delay: calc(var(--cycle) * 0.32);
@@ -475,7 +467,6 @@ body {
 	animation-delay: calc(var(--cycle) * 0.82);
 }
 
-/* Must come after the play rules: the animation shorthand above resets play-state. */
 .flow-diagram.play.paused :is(.flow-track, .parcel, .flow-node[data-step]) {
 	animation-play-state: paused;
 }

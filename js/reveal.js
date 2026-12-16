@@ -1,5 +1,3 @@
-// Reveals any element marked data-reveal once it scrolls into view.
-// The hidden state is applied here, so content stays visible without JS.
 const targets = document.querySelectorAll("[data-reveal]");
 
 if (targets.length) {
