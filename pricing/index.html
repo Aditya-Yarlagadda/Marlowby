@@ -29,7 +29,7 @@
 					</button>
 					<ul class="nav-links">
 						<li><a href="../">Home</a></li>
-						<li><a href="../about-us/">How It Works</a></li>
+						<li><a href="../how-it-works/">How It Works</a></li>
 						<li><a href="../featured-cities/">Featured Cities</a></li>
 						<li><a aria-current="page" href="./">Plans</a></li>
 					</ul>
@@ -137,7 +137,7 @@
 			</div>
 			<nav class="footer-links" aria-label="footer">
 				<a href="../">Home</a>
-				<a href="../about-us/">How It Works</a>
+				<a href="../how-it-works/">How It Works</a>
 				<a href="../featured-cities/">Featured Cities</a>
 				<a aria-current="page" href="#pricing">Plans</a>
 			</nav>
@@ -147,6 +147,57 @@
 			</div>
 		</footer>
 		<div class="cover invisible"></div>
+		<div class="checkout-cover" id="checkout-cover"></div>
+		<div class="checkout" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true">
+			<form class="checkout-card" id="checkout-form" novalidate>
+				<button type="button" class="checkout-close" id="checkout-close" aria-label="Close">&times;</button>
+				<p class="checkout-kicker">You're signing up for</p>
+				<h3 id="checkout-title" class="accent">Explorer</h3>
+				<p class="checkout-billing" id="checkout-billing">$49 billed monthly</p>
+
+				<div class="field">
+					<label for="co-name">Full Name</label>
+					<input id="co-name" name="name" type="text" autocomplete="name" required />
+				</div>
+				<div class="field">
+					<label for="co-email">Email</label>
+					<input id="co-email" name="email" type="email" autocomplete="email" required />
+				</div>
+				<div class="field">
+					<label for="co-address">Shipping Address</label>
+					<input id="co-address" name="address" type="text" autocomplete="street-address" placeholder="Street, City, ZIP" required />
+				</div>
+				<div class="field">
+					<label for="co-state">State</label>
+					<select id="co-state" name="state" required>
+						<option value="" disabled selected>Select your state</option>
+					</select>
+				</div>
+				<div class="field hidden" id="co-outside-field">
+					<label for="co-outside">Country &amp; Shipping Details</label>
+					<textarea id="co-outside" name="outside" rows="2" placeholder="Country, region, and anything our courier should know"></textarea>
+				</div>
+
+				<p class="shipping-note hidden" id="shipping-note">
+					A $9 shipping fee per box applies outside the US mainland (including Alaska and Hawaii).
+				</p>
+
+				<dl class="totals">
+					<div><dt>Plan</dt><dd id="total-plan">$49.00</dd></div>
+					<div><dt>Shipping</dt><dd id="total-shipping">Free</dd></div>
+					<div class="grand"><dt>Total</dt><dd id="total-grand">$49.00</dd></div>
+				</dl>
+
+				<p class="checkout-error hidden" id="checkout-error">Please fill in every field with a valid email.</p>
+				<button type="submit" class="sign-up checkout-submit">Complete Sign Up</button>
+
+				<div class="checkout-success hidden" id="checkout-success">
+					<h3 class="accent">You're all set!</h3>
+					<p id="success-msg"></p>
+					<button type="button" class="sign-up" id="success-close">Done</button>
+				</div>
+			</form>
+		</div>
 		<script src="../js/background.js"></script>
 		<script src="../js/pricing.js"></script>
 	</body>

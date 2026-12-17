@@ -259,3 +259,230 @@ body {
 		font-size: clamp(0.9rem, 2vw, 1.25rem);
 	}
 }
+.checkout-cover {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	background-color: rgba(0, 4, 24, 0.55);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	clip-path: circle(0% at 50% 50%);
+	visibility: hidden;
+	transition:
+		clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+		visibility 0s linear 0.6s;
+}
+
+.checkout-cover.open {
+	clip-path: circle(75% at 50% 50%);
+	visibility: visible;
+	transition: clip-path 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.checkout {
+	position: fixed;
+	inset: 0;
+	z-index: 21;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	box-sizing: border-box;
+	visibility: hidden;
+	opacity: 0;
+	transition:
+		opacity 0.3s ease,
+		visibility 0s linear 0.3s;
+}
+
+.checkout.open {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity 0.35s ease 0.25s;
+}
+
+.checkout-card {
+	position: relative;
+	width: min(520px, 100%);
+	max-height: calc(100vh - 2rem);
+	overflow-y: auto;
+	box-sizing: border-box;
+	padding: 2rem 1.75rem 1.75rem;
+	border-radius: 16px;
+	background: rgba(4, 18, 60, 0.92);
+	border: 1px solid rgba(105, 149, 255, 0.4);
+	box-shadow: 0 0 40px rgba(88, 155, 255, 0.35);
+	color: var(--main-color);
+	text-align: left;
+	transform: scale(0.92) translateY(12px);
+	transition: transform 0.35s ease 0.25s;
+}
+
+.checkout.open .checkout-card {
+	transform: scale(1) translateY(0);
+}
+
+.checkout-close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.75rem;
+	background: none;
+	border: none;
+	color: var(--muted-text);
+	font-size: 2rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.checkout-close:hover {
+	color: white;
+}
+
+.checkout-kicker {
+	margin: 0;
+	color: var(--muted-text);
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+}
+
+.checkout-card h3 {
+	margin: 0.25rem 0 0;
+	font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.checkout-billing {
+	margin: 0.25rem 0 1.25rem;
+	color: var(--muted-text);
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	margin-bottom: 0.9rem;
+}
+
+.field label {
+	font-size: 0.9rem;
+	color: rgb(150, 180, 230);
+}
+
+.field input,
+.field select,
+.field textarea {
+	font-family: "Josefin Sans", sans-serif;
+	font-size: 1rem;
+	color: white;
+	background: rgba(135, 187, 255, 0.12);
+	border: 1px solid rgba(161, 189, 255, 0.3);
+	border-radius: 8px;
+	padding: 0.65rem 0.75rem;
+	outline: none;
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+.field textarea {
+	resize: vertical;
+}
+
+.field select option {
+	background: rgb(4, 18, 60);
+	color: white;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+	border-color: rgb(88, 155, 255);
+	box-shadow: 0 0 12px rgba(88, 155, 255, 0.45);
+}
+
+.field input.invalid,
+.field select.invalid,
+.field textarea.invalid {
+	border-color: rgb(255, 120, 140);
+}
+
+.shipping-note {
+	margin: 0 0 0.9rem;
+	padding: 0.6rem 0.75rem;
+	border-radius: 8px;
+	background: rgba(88, 155, 255, 0.15);
+	border: 1px solid rgba(88, 155, 255, 0.35);
+	font-size: 0.85rem;
+	color: rgb(177, 208, 255);
+}
+
+.totals {
+	margin: 0.5rem 0 1rem;
+	padding-top: 0.75rem;
+	border-top: 1px solid rgba(161, 189, 255, 0.25);
+}
+
+.totals div {
+	display: flex;
+	justify-content: space-between;
+	margin: 0.3rem 0;
+	color: var(--muted-text);
+}
+
+.totals dd {
+	margin: 0;
+}
+
+.totals .grand {
+	margin-top: 0.6rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid rgba(161, 189, 255, 0.25);
+	font-size: 1.25rem;
+	color: white;
+}
+
+.checkout-error {
+	margin: 0 0 0.75rem;
+	color: rgb(255, 150, 165);
+	font-size: 0.9rem;
+}
+
+.checkout-submit {
+	width: 100%;
+	margin-top: 0;
+	padding: 0.85rem;
+	font-size: 1.15rem;
+	cursor: pointer;
+	animation: none;
+}
+
+.checkout-success {
+	text-align: center;
+	padding-top: 0.5rem;
+}
+
+.checkout-success p {
+	color: var(--muted-text);
+	line-height: 1.5;
+}
+
+.checkout-success .sign-up {
+	cursor: pointer;
+	padding: 0.7rem 2rem;
+	animation: none;
+}
+
+.checkout .hidden {
+	display: none;
+}
+
+body.checkout-open {
+	overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.checkout-cover,
+	.checkout,
+	.checkout-card {
+		transition: none;
+	}
+}
