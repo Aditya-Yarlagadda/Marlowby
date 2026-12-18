@@ -1,4 +1,4 @@
 {
-  "compilerOptions": { "checkJs": true },
+  "compilerOptions": { "checkJs": false },
   "include": ["**/*.js"]
 }

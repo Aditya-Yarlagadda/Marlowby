@@ -219,6 +219,10 @@ html {
 }
 
 .sign-up {
+	display: inline-block;
+	box-sizing: border-box;
+	text-decoration: none;
+	cursor: pointer;
 	background: rgba(15, 42, 116, 0.699);
 	border: 1px solid rgb(72, 130, 179);
 	margin-top: 2vh;

@@ -26,8 +26,9 @@ body {
 		slide-in 1.1s ease 0.3s backwards;
 }
 
-.pricing-title h2 {
+.pricing-title h1 {
 	font-size: clamp(1.75rem, 5vw, 4rem);
+	margin-top: 0.83em;
 	margin-bottom: 1rem;
 }
 
@@ -179,13 +180,14 @@ body {
 	box-shadow: 0 0 15px rgba(105, 133, 255, 0.7);
 }
 
-.pricing-plan h4 {
+.pricing-plan h2 {
 	font-size: clamp(0.5rem, 4vw, 2rem);
+	margin: 1.33em 0;
 }
 
-.pricing-plan h2 {
+.pricing-plan h3 {
 	font-size: clamp(1rem, 5vw, 4rem);
-	margin-bottom: 0;
+	margin: 0.83em 0 0;
 }
 
 .pricing-plan ul {
@@ -345,6 +347,7 @@ body {
 	letter-spacing: 0.08em;
 }
 
+.checkout-card h2,
 .checkout-card h3 {
 	margin: 0.25rem 0 0;
 	font-size: clamp(1.6rem, 4vw, 2.4rem);

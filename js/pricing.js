@@ -151,11 +151,7 @@ checkoutForm.addEventListener("submit", (event) => {
 	if (!valid) return;
 
 	const name = /** @type {HTMLInputElement} */ ($("#co-name")).value.trim().split(" ")[0];
-	const destination =
-		stateSelect.value === OUTSIDE_US
-			? "your international address"
-			: stateSelect.options[stateSelect.selectedIndex].textContent;
-	successMsg.textContent = `Thanks, ${name}! Your ${activePlan.name} plan is confirmed. Your first box will ship to ${destination} and a receipt for ${$("#total-grand").textContent} is on its way to your email.`;
+	successMsg.textContent = `Thank you, ${name}! This is a demo so you were not charged and no order was placed.`;
 
 	checkoutForm.querySelectorAll(".field, .totals, .checkout-submit, .shipping-note").forEach((el) => el.classList.add("hidden"));
 	checkoutSuccess.classList.remove("hidden");
